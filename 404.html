@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>404 Not found | Acodex</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&family=Orbitron:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #7b2cbf;
+            --primary-dark: #4a148c;
+            --primary-light: #9d4edd;
+            --secondary: #ff9e00;
+            --accent: #00e5ff;
+            --text: #f8f9fa;
+            --bg: #0a0a12;
+            --card-bg: rgba(25, 25, 45, 0.85);
+            --glow: 0 0 25px rgba(123, 44, 191, 0.6);
+            --transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-text-size-adjust: none;
+            touch-action: manipulation;
+        }
+        
+        html, body {
+            width: 100%;
+            height: 100%;
+            overflow-x: hidden;
+        }
+        
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Montserrat', sans-serif;
+            display: flex;
+            flex-direction: column;
+            perspective: 1000px;
+            overscroll-behavior: none;
+        }
+        
+        /* Disable zoom */
+        @viewport {
+            width: device-width;
+            zoom: 1.0;
+            max-zoom: 1.0;
+            min-zoom: 1.0;
+            user-zoom: fixed;
+        }
+        
+        /* Space Background */
+        .space {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -3;
+            background: radial-gradient(ellipse at bottom, #1B2735 0%, #090A0F 100%);
+        }
+        
+        /* Nebula Effect */
+        .nebula {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            opacity: 0.7;
+            background: 
+                radial-gradient(circle at 20% 30%, var(--primary-dark) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, var(--secondary) 0%, transparent 40%),
+                radial-gradient(circle at 40% 80%, var(--accent) 0%, transparent 50%);
+            animation: nebulaPulse 40s infinite alternate;
+            will-change: opacity, transform;
+        }
+        
+        @keyframes nebulaPulse {
+            0% { opacity: 0.5; transform: scale(1) rotate(0deg); }
+            50% { opacity: 0.8; transform: scale(1.02) rotate(1deg); }
+            100% { opacity: 0.5; transform: scale(1) rotate(0deg); }
+        }
+        
+        /* Stars */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .star {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            animation: twinkle var(--duration) infinite ease-in-out;
+            opacity: 0;
+            will-change: opacity, transform;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; transform: scale(0.3); }
+            50% { opacity: var(--opacity); transform: scale(1); }
+        }
+        
+        /* Shooting Stars */
+        .shooting-star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: linear-gradient(to right, transparent, white);
+            border-radius: 50%;
+            filter: drop-shadow(0 0 3px var(--accent));
+            animation: shoot var(--duration) linear infinite;
+            opacity: 0;
+            will-change: transform, opacity;
+        }
+        
+        @keyframes shoot {
+            0% { transform: translateX(0) translateY(0) scale(0.3); opacity: 0; }
+            10% { opacity: 1; }
+            100% { transform: translateX(var(--tx)) translateY(var(--ty)) scale(1); opacity: 0; }
+        }
+        
+        /* Main Container */
+        .container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        /* Card Design */
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 24px;
+            padding: 4rem 3rem;
+            text-align: center;
+            max-width: 720px;
+            width: 90%;
+            box-shadow: var(--glow), 0 20px 40px rgba(0, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            transition: var(--transition);
+            border: 1px solid rgba(123, 44, 191, 0.3);
+            will-change: transform, box-shadow;
+        }
+        
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(
+                transparent 0deg,
+                transparent 90deg,
+                var(--primary-light) 90deg,
+                var(--primary-light) 180deg,
+                transparent 180deg,
+                transparent 270deg,
+                var(--accent) 270deg,
+                var(--accent) 360deg
+            );
+            opacity: 0.15;
+            animation: rotate 25s linear infinite;
+            z-index: -1;
+            will-change: transform;
+        }
+        
+        .card::after {
+            content: '';
+            position: absolute;
+            inset: 2px;
+            border-radius: 22px;
+            background: var(--card-bg);
+            z-index: -1;
+        }
+        
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Typography */
+        h1 {
+            font-size: 7rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 700;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 2px;
+            text-shadow: 0 0 15px rgba(123, 44, 191, 0.4);
+            will-change: background-position;
+        }
+        
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: var(--text);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+        
+        p {
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+            color: rgba(248, 249, 250, 0.8);
+            font-size: 1.1rem;
+            max-width: 80%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* Buttons */
+        .btn-container {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.9rem 2.2rem;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: var(--transition);
+            box-shadow: 0 5px 20px rgba(123, 44, 191, 0.5);
+            position: relative;
+            overflow: hidden;
+            border: none;
+            cursor: pointer;
+            z-index: 1;
+            will-change: transform, box-shadow;
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--text);
+            box-shadow: none;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 8px 25px rgba(123, 44, 191, 0.7);
+        }
+        
+        .btn:active {
+            transform: translateY(1px) scale(0.98);
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+            transition: 0.6s;
+        }
+        
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .btn i {
+            margin-right: 8px;
+            font-size: 1.1rem;
+        }
+        
+        /* Floating Elements */
+        .floating {
+            position: absolute;
+            z-index: 2;
+            pointer-events: none;
+            will-change: transform;
+        }
+        
+        .astronaut {
+            width: 180px;
+            height: 180px;
+            right: -40px;
+            top: -40px;
+            filter: drop-shadow(0 0 12px var(--primary));
+            animation: float 8s ease-in-out infinite;
+        }
+        
+        .planet {
+            width: 120px;
+            height: 120px;
+            left: -40px;
+            bottom: -40px;
+            background: radial-gradient(circle, var(--primary-light), var(--primary-dark));
+            border-radius: 50%;
+            box-shadow: 0 0 40px var(--primary);
+            animation: pulse 8s infinite;
+        }
+        
+        .planet::before {
+            content: '';
+            position: absolute;
+            top: 15%;
+            left: 15%;
+            width: 30%;
+            height: 30%;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(3deg); }
+            50% { transform: translateY(-25px) rotate(-3deg); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 40px var(--primary); }
+            50% { transform: scale(1.05); box-shadow: 0 0 60px var(--primary-light); }
+        }
+        
+        /* Particle Network */
+        #particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            color: rgba(248, 249, 250, 0.5);
+            font-size: 0.9rem;
+            z-index: 1;
+        }
+        
+        footer a {
+            color: var(--primary-light);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        footer a:hover {
+            color: var(--accent);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 4.5rem;
+            }
+            
+            h2 {
+                font-size: 1.5rem;
+                letter-spacing: 2px;
+            }
+            
+            .card {
+                padding: 3rem 2rem;
+                width: 95%;
+            }
+            
+            p {
+                max-width: 90%;
+                font-size: 1rem;
+            }
+            
+            .astronaut {
+                width: 120px;
+                height: 120px;
+                right: -30px;
+                top: -30px;
+            }
+            
+            .planet {
+                width: 80px;
+                height: 80px;
+                left: -30px;
+                bottom: -30px;
+            }
+            
+            .btn-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .btn {
+                width: 100%;
+                padding: 0.8rem 1.5rem;
+            }
+        }
+        
+        /* Special Effects */
+        .glow {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--primary), transparent 70%);
+            filter: blur(25px);
+            opacity: 0.2;
+            animation: glowMove 20s infinite alternate;
+            will-change: transform;
+        }
+        
+        .glow.accent {
+            background: radial-gradient(circle, var(--accent), transparent 70%);
+        }
+        
+        @keyframes glowMove {
+            0% { transform: translate(-100px, -50px); opacity: 0.2; }
+            25% { transform: translate(50px, -100px); opacity: 0.3; }
+            50% { transform: translate(100px, 50px); opacity: 0.2; }
+            75% { transform: translate(-50px, 100px); opacity: 0.3; }
+            100% { transform: translate(-100px, -50px); opacity: 0.2; }
+        }
+        
+        /* No Select */
+        .no-select {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body class="no-select">
+    <div class="space"></div>
+    <div class="nebula"></div>
+    <div class="stars" id="stars"></div>
+    <div id="particles"></div>
+    <div class="shooting-stars" id="shooting-stars"></div>
+    
+    <div class="container">
+        <div class="glow" style="top: 20%; left: 30%;"></div>
+        <div class="glow accent" style="top: 70%; left: 70%;"></div>
+        
+        <div class="card">
+            <svg class="floating astronaut" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+                <path fill="#ff9e00" d="M256 0c-70.7 0-128 57.3-128 128s57.3 128 128 128 128-57.3 128-128S326.7 0 256 0zm0 208c-44.2 0-80-35.8-80-80s35.8-80 80-80 80 35.8 80 80-35.8 80-80 80z"/>
+                <path fill="#7b2cbf" d="M256 256c-70.7 0-128 57.3-128 128v96h256v-96c0-70.7-57.3-128-128-128z"/>
+                <path fill="#9d4edd" d="M256 256c-35.3 0-64 28.7-64 64v64h128v-64c0-35.3-28.7-64-64-64z"/>
+                <circle fill="#ff9e00" cx="192" cy="128" r="32"/>
+                <circle fill="#ff9e00" cx="320" cy="128" r="32"/>
+                <path fill="#00e5ff" d="M192 352h128v32H192z"/>
+            </svg>
+            
+            <div class="floating planet"></div>
+            
+            <h1>404</h1>
+            <h2>Halaman tidak ditemukan</h2>
+            <p>Kamu mungkin tersesat di halaman yang tidak ada, silahkan kembali ke halaman utama website.</p>
+            
+            <div class="btn-container">
+                <a href="/" class="btn">
+                    <i class="fas fa-rocket"></i> Launch Home
+                </a>
+                <a href="https://wa.me/628880414863." class="btn btn-secondary">
+                    <i class="fas fa-satellite-dish"></i> Contact Admin
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        &copy; <span id="year"></span> <a href="/">Acodex</a>. Navigating the digital cosmos.
+    </footer>
+    
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <script>
+        // Disable zooming
+        document.addEventListener('gesturestart', function(e) {
+            e.preventDefault();
+        });
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set current year
+            document.getElementById('year').textContent = new Date().getFullYear();
+            
+            // Create stars
+            const createStars = (containerId, count, sizeMin, sizeMax, opacityMin, opacityMax) => {
+                const container = document.getElementById(containerId);
+                if (!container) return;
+                
+                for (let i = 0; i < count; i++) {
+                    const star = document.createElement('div');
+                    star.classList.add('star');
+                    
+                    const size = Math.random() * (sizeMax - sizeMin) + sizeMin;
+                    star.style.width = `${size}px`;
+                    star.style.height = `${size}px`;
+                    
+                    star.style.left = `${Math.random() * 100}%`;
+                    star.style.top = `${Math.random() * 100}%`;
+                    
+                    const duration = Math.random() * 7 + 3;
+                    star.style.setProperty('--duration', `${duration}s`);
+                    
+                    const opacity = Math.random() * (opacityMax - opacityMin) + opacityMin;
+                    star.style.setProperty('--opacity', opacity);
+                    
+                    star.style.animationDelay = `${Math.random() * 10}s`;
+                    
+                    container.appendChild(star);
+                }
+            };
+            
+            // Create shooting stars
+            const createShootingStars = (containerId, count) => {
+                const container = document.getElementById(containerId);
+                if (!container) return;
+                
+                for (let i = 0; i < count; i++) {
+                    const star = document.createElement('div');
+                    star.classList.add('shooting-star');
+                    
+                    const startX = Math.random() * 100;
+                    const startY = Math.random() * 100;
+                    const tx = (Math.random() - 0.5) * 400;
+                    const ty = (Math.random() - 0.5) * 400;
+                    
+                    star.style.left = `${startX}%`;
+                    star.style.top = `${startY}%`;
+                    star.style.setProperty('--tx', `${tx}px`);
+                    star.style.setProperty('--ty', `${ty}px`);
+                    
+                    const duration = Math.random() * 5 + 3;
+                    star.style.setProperty('--duration', `${duration}s`);
+                    
+                    star.style.animationDelay = `${Math.random() * 15}s`;
+                    
+                    container.appendChild(star);
+                }
+            };
+            
+            // Initialize stars
+            createStars('stars', 150, 1, 3, 0.3, 0.8);
+            createShootingStars('shooting-stars', 3);
+            
+            // Initialize particles
+            particlesJS('particles', {
+                "particles": {
+                    "number": {
+                        "value": 50,
+                        "density": {
+                            "enable": true,
+                            "value_area": 1000
+                        }
+                    },
+                    "color": {
+                        "value": "#9d4edd"
+                    },
+                    "shape": {
+                        "type": "circle",
+                        "stroke": {
+                            "width": 0,
+                            "color": "#000000"
+                        }
+                    },
+                    "opacity": {
+                        "value": 0.4,
+                        "random": true,
+                        "anim": {
+                            "enable": true,
+                            "speed": 0.5,
+                            "opacity_min": 0.1,
+                            "sync": false
+                        }
+                    },
+                    "size": {
+                        "value": 2.5,
+                        "random": true,
+                        "anim": {
+                            "enable": true,
+                            "speed": 1,
+                            "size_min": 0.1,
+                            "sync": false
+                        }
+                    },
+                    "line_linked": {
+                        "enable": true,
+                        "distance": 180,
+                        "color": "#7b2cbf",
+                        "opacity": 0.3,
+                        "width": 1
+                    },
+                    "move": {
+                        "enable": true,
+                        "speed": 0.8,
+                        "direction": "none",
+                        "random": true,
+                        "straight": false,
+                        "out_mode": "out",
+                        "bounce": false,
+                        "attract": {
+                            "enable": true,
+                            "rotateX": 800,
+                            "rotateY": 1600
+                        }
+                    }
+                },
+                "interactivity": {
+                    "detect_on": "window",
+                    "events": {
+                        "onhover": {
+                            "enable": true,
+                            "mode": "grab"
+                        },
+                        "onclick": {
+                            "enable": true,
+                            "mode": "push"
+                        },
+                        "resize": true
+                    },
+                    "modes": {
+                        "grab": {
+                            "distance": 160,
+                            "line_linked": {
+                                "opacity": 0.7
+                            }
+                        },
+                        "push": {
+                            "particles_nb": 3
+                        }
+                    }
+                },
+                "retina_detect": true
+            });
+            
+            // 3D tilt effect with performance optimization
+            const card = document.querySelector('.card');
+            const container = document.querySelector('.container');
+            let requestId = null;
+            let lastTime = 0;
+            const throttleDelay = 16; // ~60fps
+            
+            const handleMouseMove = (e) => {
+                const now = performance.now();
+                if (now - lastTime < throttleDelay) return;
+                lastTime = now;
+                
+                if (requestId) {
+                    cancelAnimationFrame(requestId);
+                }
+                
+                requestId = requestAnimationFrame(() => {
+                    const xAxis = (window.innerWidth / 2 - e.clientX) / 20;
+                    const yAxis = (window.innerHeight / 2 - e.clientY) / 20;
+                    
+                    if (card) {
+                        card.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+                    }
+                    
+                    const astronaut = document.querySelector('.astronaut');
+                    const planet = document.querySelector('.planet');
+                    
+                    if (astronaut) {
+                        astronaut.style.transform = `translateY(${-yAxis * 0.3}px) translateX(${-xAxis * 0.3}px)`;
+                    }
+                    
+                    if (planet) {
+                        planet.style.transform = `translateY(${yAxis * 0.3}px) translateX(${xAxis * 0.3}px)`;
+                    }
+                });
+            };
+            
+            const handleMouseLeave = () => {
+                if (card) {
+                    card.style.transform = 'rotateY(0deg) rotateX(0deg)';
+                }
+                
+                const astronaut = document.querySelector('.astronaut');
+                const planet = document.querySelector('.planet');
+                
+                if (astronaut) {
+                    astronaut.style.transform = '';
+                }
+                
+                if (planet) {
+                    planet.style.transform = '';
+                }
+            };
+            
+            if (container) {
+                container.addEventListener('mousemove', handleMouseMove);
+                container.addEventListener('mouseleave', handleMouseLeave);
+                container.addEventListener('touchmove', (e) => {
+                    handleMouseMove(e.touches[0]);
+                }, { passive: true });
+            }
+            
+            // Cleanup
+            window.addEventListener('beforeunload', () => {
+                if (container) {
+                    container.removeEventListener('mousemove', handleMouseMove);
+                    container.removeEventListener('mouseleave', handleMouseLeave);
+                }
+                if (requestId) {
+                    cancelAnimationFrame(requestId);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

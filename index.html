@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anggazyy Stream - Streaming Musik Premium</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="maintenance-overlay" id="maintenanceOverlay">
+        <div class="maintenance-content">
+            <i class="fas fa-tools"></i>
+            <h2>Website Sedang Maintenance</h2>
+            <p id="maintenanceText">Kami sedang melakukan perbaikan untuk pengalaman yang lebih baik. Silakan coba lagi nanti.</p>
+            <button id="refreshButton">Refresh</button>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="logo">A<span>Stream</span></a>
+            <div class="hamburger" id="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li class="nav-item"><a href="index.html" class="nav-link active">Beranda</a></li>
+                <li class="nav-item"><a href="/home" class="nav-link">Jelajahi</a></li>
+                <li class="nav-item"><a href="#about" class="nav-link">Tentang Kami</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1 class="animated-text">Nikmati Musik <span>Tanpa Batas</span></h1>
+            <p class="hero-description">Streaming jutaan lagu favorit Anda dengan kualitas tinggi dan tanpa iklan.</p>
+            <a href="home.html" class="explore-btn">Jelajahi Sekarang <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="music-illustration">
+            <div class="music-note note-1"><i class="fas fa-music"></i></div>
+            <div class="music-note note-2"><i class="fas fa-music"></i></div>
+            <div class="music-note note-3"><i class="fas fa-music"></i></div>
+            <div class="vinyl">
+                <div class="vinyl-inner">
+                    <div class="vinyl-center"></div>
+                </div>
+            </div>
+            <div class="sound-waves">
+                <div class="wave wave-1"></div>
+                <div class="wave wave-2"></div>
+                <div class="wave wave-3"></div>
+            </div>
+        </div>
+    </header>
+
+    <section class="features">
+        <h2 class="section-title">Fitur Unggulan</h2>
+        <div class="features-container">
+            <div class="feature-card" data-aos="fade-up">
+                <div class="feature-icon">
+                    <i class="fas fa-headphones"></i>
+                </div>
+                <h3>Kualitas HD</h3>
+                <p>Nikmati musik dengan kualitas suara tinggi tanpa gangguan.</p>
+            </div>
+            <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="feature-icon">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <h3>Akses Dimana Saja</h3>
+                <p>Dengarkan musik favorit Anda di semua perangkat.</p>
+            </div>
+            <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="feature-icon">
+                    <i class="fas fa-heart"></i>
+                </div>
+                <h3>Rekomendasi Personal</h3>
+                <p>Dapatkan rekomendasi lagu berdasarkan selera Anda.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="trending">
+        <div class="section-header">
+            <i class="fas fa-fire trending-icon"></i>
+            <h2 class="section-title">Trending Sekarang</h2>
+        </div>
+        <div class="trending-container" id="trendingSongs">
+            <!-- Songs will be loaded here -->
+        </div>
+    </section>
+
+    <section class="about" id="about">
+        <h2 class="section-title">Tentang Kami</h2>
+        <div class="about-container">
+            <div class="about-content">
+                <h3>Anggazyy Stream</h3>
+                <p>Platform streaming musik terbaik dengan koleksi lagu terlengkap dan kualitas suara tinggi. Kami berkomitmen untuk memberikan pengalaman mendengarkan musik yang tak terlupakan.</p>
+                <div class="team">
+                    <h4>Tim Kami</h4>
+                    <div class="team-members">
+                        <div class="member">
+                            <img src="https://qu.ax/noYfM.gif" alt="Team Member">
+                            <h5>Anggazyy</h5>
+                            <p>Founder</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="about-image">
+                <img src="https://files.catbox.moe/rutdlv.gif" alt="About Us">
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-logo">
+                <a href="index.html" class="logo">A<span>Stream</span></a>
+                <p>Streaming musik tanpa batas, kapan saja dan dimana saja.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Tautan Cepat</h4>
+                <ul>
+                    <li><a href="/">Beranda</a></li>
+                    <li><a href="/home">Jelajahi</a></li>
+                    <li><a href="#about">Tentang Kami</a></li>
+                </ul>
+            </div>
+            <div class="footer-social">
+                <h4>Ikuti Kami</h4>
+                <div class="social-icons">
+                    <a href="https://whatsapp.com/channel/0029Vb5PSnZF1YlOrxEO4n23"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Anggazyy. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="script.js"></script>
+</body>
+</html>

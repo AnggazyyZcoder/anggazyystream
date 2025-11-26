@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anggazyy Stream - Admin Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-container">
+            <a href="index.html" class="logo">A<span>Stream</span></a>
+            <div class="hamburger" id="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li class="nav-item"><a href="index.html" class="nav-link">Beranda</a></li>
+                <li class="nav-item"><a href="home.html" class="nav-link">Jelajahi</a></li>
+                <li class="nav-item"><a href="#about" class="nav-link">Tentang Kami</a></li>
+                <li class="nav-item"><a href="admin.html" class="nav-link admin-btn active">Admin</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="admin-dashboard">
+        <div class="admin-header">
+            <h1>Admin Dashboard</h1>
+            <div class="admin-actions">
+                <button class="btn btn-primary" id="showAddSongForm">Tambah Lagu</button>
+                <button class="btn btn-secondary" id="showManageSongs">Kelola Lagu</button>
+                <button class="btn btn-settings" id="showSettings">Pengaturan</button>
+            </div>
+        </div>
+
+        <div class="admin-content">
+            <!-- Add Song Form -->
+            <div class="admin-section" id="addSongSection">
+                <h2><i class="fas fa-plus-circle"></i> Tambah Lagu Baru</h2>
+                <form id="addSongForm">
+                    <div class="form-group">
+                        <label for="songTitle">Nama Lagu</label>
+                        <input type="text" id="songTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="songArtist">Pencipta</label>
+                        <input type="text" id="songArtist" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="songDuration">Durasi (format: mm:ss)</label>
+                        <input type="text" id="songDuration" placeholder="Contoh: 3:45" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="songThumbnail">Link Thumbnail URL</label>
+                        <input type="text" id="songThumbnail" placeholder="https://example.com/image.jpg" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="songUrl">Link MP3 URL</label>
+                        <input type="text" id="songUrl" placeholder="https://example.com/song.mp3" required>
+                    </div>
+                    <button type="submit" class="btn btn-submit">Simpan Lagu</button>
+                </form>
+            </div>
+
+            <!-- Manage Songs -->
+            <div class="admin-section" id="manageSongsSection" style="display: none;">
+                <h2><i class="fas fa-edit"></i> Kelola Lagu</h2>
+                <div class="songs-list" id="adminSongsList">
+                    <!-- Songs will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Settings -->
+            <div class="admin-section" id="settingsSection" style="display: none;">
+                <h2><i class="fas fa-cog"></i> Pengaturan Website</h2>
+                <div class="settings-form">
+                    <div class="setting-item">
+                        <h3>Mode Maintenance</h3>
+                        <div class="toggle-switch">
+                            <input type="checkbox" id="maintenanceToggle">
+                            <label for="maintenanceToggle"></label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="maintenanceMessage">Pesan Maintenance</label>
+                        <textarea id="maintenanceMessage" rows="3"></textarea>
+                    </div>
+                    <button class="btn btn-submit" id="saveSettings">Simpan Pengaturan</button>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="admin-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Total Lagu</h3>
+                        <p id="totalSongs">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Lagu Terpopuler</h3>
+                        <p id="popularSong">-</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Total Likes</h3>
+                        <p id="totalLikes">0</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-logo">
+                <a href="index.html" class="logo">A<span>Stream</span></a>
+                <p>Streaming musik tanpa batas, kapan saja dan dimana saja.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Tautan Cepat</h4>
+                <ul>
+                    <li><a href="index.html">Beranda</a></li>
+                    <li><a href="home.html">Jelajahi</a></li>
+                    <li><a href="#about">Tentang Kami</a></li>
+                    <li><a href="admin.html">Admin</a></li>
+                </ul>
+            </div>
+            <div class="footer-social">
+                <h4>Ikuti Kami</h4>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2023 Anggazyy Stream. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="script.js"></script>
+</body>
+</html>

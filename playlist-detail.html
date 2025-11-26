@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acodex Stream | Playlist</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+</head>
+<body>
+    <div class="main-container">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="logo">
+                <i class="fas fa-music"></i>
+                <span>Acodex Stream</span>
+            </div>
+            <div class="hamburger">
+                <div class="line1"></div>
+                <div class="line2"></div>
+                <div class="line3"></div>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="home.html">Explore</a></li>
+                <li><a href="playlists.html">Playlists</a></li>
+                <li><a href="#">Premium</a></li>
+            </ul>
+        </nav>
+
+        <!-- Now Playing Bar -->
+        <div class="now-playing-bar" id="nowPlayingBar">
+            <div class="now-playing-content">
+                <div class="now-playing-img">
+                    <img id="nowPlayingImage" src="" alt="Now Playing">
+                </div>
+                <div class="now-playing-info">
+                    <h4 id="nowPlayingTitle">No song selected</h4>
+                    <p id="nowPlayingArtist">Select a song to play</p>
+                </div>
+                <div class="now-playing-controls">
+                    <button id="playPauseBtn"><i class="fas fa-play"></i></button>
+                    <div class="progress-container">
+                        <div class="progress-bar" id="progressBar"></div>
+                    </div>
+                    <span class="time" id="currentTime">0:00</span> / 
+                    <span class="time" id="duration">0:00</span>
+                </div>
+                <div class="now-playing-love">
+                    <button id="loveBtn"><i class="far fa-heart"></i></button>
+                    <span id="loveCount">0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Playlist Header -->
+        <div class="playlist-header" id="playlistHeader">
+            <div class="playlist-cover">
+                <img id="playlistCoverImage" src="" alt="Playlist Cover">
+            </div>
+            <div class="playlist-info">
+                <p>PLAYLIST</p>
+                <h1 id="playlistTitle">Loading...</h1>
+                <p id="playlistDescription"></p>
+                <div class="playlist-stats">
+                    <span id="playlistOwner"></span>
+                    <span id="songCount">0 songs</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Playlist Content -->
+        <main class="playlist-content">
+            <div class="playlist-actions">
+                <button id="playAllBtn" class="play-btn">
+                    <i class="fas fa-play"></i> Play All
+                </button>
+                <button id="addSongBtn" class="add-song-btn">
+                    <i class="fas fa-plus"></i> Add Song
+                </button>
+            </div>
+
+            <div class="song-list" id="playlistSongs">
+                <!-- Songs will be loaded here -->
+                <div class="loader">
+                    <div class="spinner"></div>
+                    <p>Loading songs...</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Song Modal -->
+    <div class="modal" id="addSongModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3>Add Song to Playlist</h3>
+            <form id="addSongForm">
+                <div class="form-group">
+                    <label for="addSongName">Song Name</label>
+                    <input type="text" id="addSongName" required>
+                </div>
+                <div class="form-group">
+                    <label for="addArtist">Artist</label>
+                    <input type="text" id="addArtist" required>
+                </div>
+                <div class="form-group">
+                    <label for="addDuration">Duration (mm:ss)</label>
+                    <input type="text" id="addDuration" placeholder="3:45" required>
+                </div>
+                <div class="form-group">
+                    <label for="addImageUrl">Image URL (.jpg/.png)</label>
+                    <input type="url" id="addImageUrl" required>
+                </div>
+                <div class="form-group">
+                    <label for="addAudioUrl">Audio URL (.mp3)</label>
+                    <input type="url" id="addAudioUrl" required>
+                </div>
+                <button type="submit" class="submit-btn">Add Song</button>
+            </form>
+        </div>
+    </div>
+
+    <audio id="audioPlayer"></audio>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="script.js"></script>
+</body>
+</html>
